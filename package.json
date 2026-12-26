@@ -1,0 +1,16 @@
+{
+  "name": "rajasthan-sarvadharm-calendar-2027",
+  "private": true,
+  "version": "1.2.0",
+  "description": "Rajasthan Sarvadharm Calendar 2027 with Tattva Astro Core Panchanga integration",
+  "scripts": {
+    "build": "esbuild src/panchang.js --bundle --format=iife --global-name=PanchangBundle --platform=browser --target=es2020 --outfile=app/src/main/assets/panchang-engine.js",
+    "check": "node --check src/panchang.js"
+  },
+  "dependencies": {
+    "@tattvasphere/tattva-astro-core": "1.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
