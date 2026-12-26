@@ -8,7 +8,7 @@
     "check": "node --check src/panchang.js"
   },
   "dependencies": {
-    "@tattvasphere/tattva-astro-core": "latest"
+    "@tattvasphere/tattva-astro-core": "github:Tattvasphere/tattva-astro-core"
   },
   "devDependencies": {
     "esbuild": "^0.25.0"
