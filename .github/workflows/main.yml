@@ -12,6 +12,14 @@ jobs:
           node-version: '20'
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+              - name: Build Tattva Astro Core dependency
+        run: |
+          git clone --depth 1 https://github.com/tattvasphere/tattva-astro-core.git /tmp/tattva-astro-core
+          cd /tmp/tattva-astro-core
+          npm install --no-audit --no-fund
+          npm run build
+          mkdir -p "$GITHUB_WORKSPACE/node_modules/@tattvasphere/tattva-astro-core/dist"
+          cp -R dist/. "$GITHUB_WORKSPACE/node_modules/@tattvasphere/tattva-astro-core/dist/"
       - name: Check Panchanga adapter syntax
         run: npm run check
       - name: Verify calendar assets and feature wiring
