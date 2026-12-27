@@ -28,9 +28,9 @@ function pickMonth(p) {
     : 'इंजन में उपलब्ध नहीं';
 }
 function pickEnd(x) {
-  if(!x || typeof x!=='object') return 'इंजन में उपलब्ध नहीं';
-  const v=x.endUtc ?? x.endsAtUtc ?? x.end ?? x.endTime;
-  return v == null ? 'इंजन में उपलब्ध नहीं' : asLocalTime(v);
+  return x?.endTimeUtc == null
+    ? 'इंजन में उपलब्ध नहीं'
+    : asLocalTime(x.endTimeUtc);
 }
 window.calculateDailyPanchang = function(dateLocal, cityName) {
   const coords=CITY_COORDS[cityName];
