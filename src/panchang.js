@@ -21,10 +21,16 @@ function period(p) {
 }
 function rawName(x) { return x && typeof x === 'object' ? (x.name || '') : (x == null ? '' : String(x)); }
 function hindiTithi(x) { const n=rawName(x); return HI[n] || n || 'उपलब्ध नहीं'; }
+const MASAM_HI = [
+  'चैत्र', 'वैशाख', 'ज्येष्ठ', 'आषाढ़',
+  'श्रावण', 'भाद्रपद', 'आश्विन', 'कार्तिक',
+  'मार्गशीर्ष', 'पौष', 'माघ', 'फाल्गुन'
+];
+
 function pickMonth(p) {
   const index = p?.masam;
-  return Number.isInteger(index) && MASAM_NAMES[index]
-    ? MASAM_NAMES[index].en
+  return Number.isInteger(index) && MASAM_HI[index]
+    ? MASAM_HI[index]
     : 'इंजन में उपलब्ध नहीं';
 }
 function pickEnd(x) {
