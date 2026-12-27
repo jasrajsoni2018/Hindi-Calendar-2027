@@ -41,7 +41,7 @@ function pickEnd(x) {
 window.calculateDailyPanchang = function(dateLocal, cityName) {
   const coords=CITY_COORDS[cityName];
   if(!coords) throw new Error('इस शहर के निर्देशांक उपलब्ध नहीं हैं।');
-  const p=dailyPanchanga({dateLocal,tz:'Asia/Kolkata',lat:coords[0],lng:coords[1],ayanamsa:'lahiri',monthSystem:'amanta'});
+  const p=dailyPanchanga({dateLocal,tz:'Asia/Kolkata',lat:coords[0],lng:coords[1],ayanamsa:'lahiri',monthSystem:'purnimanta'});
   const t=p.tithi||{};
   const tithiName=hindiTithi(t);
   const paksha=String(t.paksha||'').toLowerCase()==='shukla'?'शुक्ल पक्ष':String(t.paksha||'').toLowerCase()==='krishna'?'कृष्ण पक्ष':(t.paksha||'उपलब्ध नहीं');
