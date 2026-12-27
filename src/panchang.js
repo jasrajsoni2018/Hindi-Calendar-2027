@@ -1,4 +1,4 @@
-import { dailyPanchanga } from '@tattvasphere/tattva-astro-core';
+import { dailyPanchanga, MASAM_NAMES, SAMVATSARA_NAMES } from '@tattvasphere/tattva-astro-core';
 
 const CITY_COORDS = {
   'जयपुर': [26.9124, 75.7873], 'जोधपुर': [26.2389, 73.0243], 'उदयपुर': [24.5854, 73.7125],
