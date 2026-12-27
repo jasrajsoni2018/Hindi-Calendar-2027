@@ -43,7 +43,11 @@ window.calculateDailyPanchang = function(dateLocal, cityName) {
   return {
     tithi:tithiName+' • '+paksha, tithiName, tithiFull:tithiName+' • '+paksha,
     tithiEnd:pickEnd(t), masa, masaShort:masa==='इंजन में उपलब्ध नहीं'?'मास—':masa,
-    vikramSamvat: Number(dateLocal.slice(0, 4)) + (p.masa <= 7 ? 57 : 56),
+    vikramSamvat: Number(dateLocal.slice(0, 4)) + (
+  Number(dateLocal.slice(5, 7)) <= 2 ||
+  (Number(dateLocal.slice(5, 7)) === 3 && p.masa === 11)
+    ? 56 : 57
+),
     vaara:rawName(p.vaara)||'उपलब्ध नहीं', nakshatra:rawName(p.nakshatra)||'उपलब्ध नहीं',
     yoga:rawName(p.yoga)||'उपलब्ध नहीं', karana:rawName(p.karana)||'उपलब्ध नहीं', paksha,
     sunrise:asLocalTime(p.sunrise ?? p.sunriseUtc), sunset:asLocalTime(p.sunset ?? p.sunsetUtc),
