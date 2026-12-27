@@ -20,6 +20,20 @@ jobs:
           npm run build
           mkdir -p "$GITHUB_WORKSPACE/node_modules/@tattvasphere/tattva-astro-core/dist"
           cp -R dist/. "$GITHUB_WORKSPACE/node_modules/@tattvasphere/tattva-astro-core/dist/"
+      - name: Inspect Panchanga engine output
+        run: |
+          node --input-type=module <<'NODE'
+          import { dailyPanchanga } from '@tattvasphere/tattva-astro-core';
+          const p = dailyPanchanga({
+            dateLocal: '2027-01-01',
+            tz: 'Asia/Kolkata',
+            lat: 26.9124,
+            lng: 75.7873,
+            ayanamsa: 'lahiri',
+            monthSystem: 'amanta'
+          });
+          console.dir(p, { depth: null });
+          NODE
       - name: Check Panchanga adapter syntax
         run: npm run check
       - name: Verify calendar assets and feature wiring
