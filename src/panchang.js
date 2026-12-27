@@ -22,9 +22,10 @@ function period(p) {
 function rawName(x) { return x && typeof x === 'object' ? (x.name || '') : (x == null ? '' : String(x)); }
 function hindiTithi(x) { const n=rawName(x); return HI[n] || n || 'उपलब्ध नहीं'; }
 function pickMonth(p) {
-  const candidates=[p?.masa,p?.month,p?.lunarMonth,p?.hinduMonth];
-  for (const x of candidates) { const n=rawName(x); if(n) return n; }
-  return 'इंजन में उपलब्ध नहीं';
+  const index = p?.masam;
+  return Number.isInteger(index) && MASAM_NAMES[index]
+    ? MASAM_NAMES[index].en
+    : 'इंजन में उपलब्ध नहीं';
 }
 function pickEnd(x) {
   if(!x || typeof x!=='object') return 'इंजन में उपलब्ध नहीं';
